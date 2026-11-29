@@ -1,4 +1,4 @@
-# 🦆 P.A.T.O. — Plataforma de Acesso e Tickets Online
+# 🦆 P.A.T.O. — Plataforma de Acesso a Tickets Online
 
 Projeto de modelagem e implementação de banco de dados relacional para um sistema de bilheteria e gestão de eventos presenciais, estruturado no schema `pato` utilizando **PostgreSQL**.
 
