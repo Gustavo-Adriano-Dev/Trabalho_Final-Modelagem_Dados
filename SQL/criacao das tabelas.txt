@@ -1,0 +1,128 @@
+CREATE SCHEMA pato;
+
+CREATE TABLE pato.cliente (
+    id_cliente SERIAL PRIMARY KEY,
+    nome_completo VARCHAR(100) NOT NULL,
+    cpf CHAR(11) NOT NULL UNIQUE,
+    data_nascimento DATE NOT NULL,
+    rua_endereco VARCHAR(260),
+    bairro_endereco VARCHAR(40),
+    numero_endereco VARCHAR(10),
+    cidade_endereco VARCHAR(85),
+    uf_endereco CHAR(2),
+    cep_endereco CHAR(8)
+);
+
+CREATE TABLE pato.organizador (
+    id_organizador SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cnpj CHAR(14) NOT NULL UNIQUE,
+    rua_endereco VARCHAR(260),
+    bairro_endereco VARCHAR(40),
+    numero_endereco VARCHAR(10),
+    cidade_endereco VARCHAR(85),
+    uf_endereco CHAR(2),
+    cep_endereco CHAR(8)
+);
+
+CREATE TABLE pato.evento (
+    id_evento SERIAL PRIMARY KEY,
+    nome_evento VARCHAR(100) NOT NULL,
+    rua_endereco VARCHAR(260),
+    bairro_endereco VARCHAR(40),
+    numero_endereco VARCHAR(10),
+    cidade_endereco VARCHAR(85),
+    uf_endereco CHAR(2),
+    cep_endereco CHAR(8)
+);
+
+CREATE TABLE pato.ambiente (
+    id_ambiente SERIAL PRIMARY KEY,
+    nome VARCHAR(80) NOT NULL,
+    capacidade INT NOT NULL CHECK (capacidade > 0)
+);
+
+
+CREATE TABLE pato.sessao (
+    id_sessao SERIAL PRIMARY KEY,
+    data_hora_inicio TIMESTAMP NOT NULL,
+    data_hora_fim TIMESTAMP NOT NULL,
+    id_evento INT NOT NULL REFERENCES pato.evento(id_evento),
+    CHECK (data_hora_fim > data_hora_inicio)
+);
+
+CREATE TABLE pato.lote_ingresso (
+    id_lote_ingresso SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    valor DECIMAL(10, 2) NOT NULL CHECK (valor >= 0),
+    id_sessao INT NOT NULL REFERENCES pato.sessao(id_sessao)
+);
+
+CREATE TABLE pato.compra (
+    id_compra SERIAL PRIMARY KEY,
+    data_compra TIMESTAMP NOT NULL,
+    status VARCHAR(20) NOT NULL,
+    id_cliente INT NOT NULL REFERENCES pato.cliente(id_cliente)
+);
+
+
+CREATE TABLE pato.ingresso (
+    id_ingresso SERIAL PRIMARY KEY,
+    status VARCHAR(20) NOT NULL,
+    id_cliente INT NOT NULL REFERENCES pato.cliente(id_cliente),
+    id_compra INT NOT NULL REFERENCES pato.compra(id_compra),
+    id_lote_ingresso INT NOT NULL REFERENCES pato.lote_ingresso(id_lote_ingresso)
+);
+
+CREATE TABLE pato.nota_fiscal (
+    id_nota_fiscal SERIAL PRIMARY KEY,
+    numero_nf VARCHAR(20) NOT NULL UNIQUE,
+    data_emissao TIMESTAMP NOT NULL,
+    chave_acesso VARCHAR(44) NOT NULL UNIQUE,
+    id_compra INT NOT NULL UNIQUE REFERENCES pato.compra(id_compra)
+);
+
+CREATE TABLE pato.telefone_cliente (
+    id_telefone SERIAL PRIMARY KEY,
+    telefone VARCHAR(20) NOT NULL,
+    id_cliente INT NOT NULL REFERENCES pato.cliente(id_cliente)
+);
+
+CREATE TABLE pato.email_cliente (
+    id_email SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    id_cliente INT NOT NULL REFERENCES pato.cliente(id_cliente)
+);
+CREATE TABLE pato.telefone_organizador (
+    id_telefone SERIAL PRIMARY KEY,
+    telefone VARCHAR(20) NOT NULL,
+    id_organizador INT NOT NULL REFERENCES pato.organizador(id_organizador)
+);
+
+CREATE TABLE pato.email_organizador (
+    id_email SERIAL PRIMARY KEY,
+    email VARCHAR(255) NOT NULL,
+    id_organizador INT NOT NULL REFERENCES pato.organizador(id_organizador)
+);
+
+CREATE TABLE pato.evento_organizador (
+    id_evento INT NOT NULL REFERENCES pato.evento(id_evento),
+    id_organizador INT NOT NULL REFERENCES pato.organizador(id_organizador),
+    PRIMARY KEY (id_evento, id_organizador)
+);
+
+CREATE TABLE pato.evento_ambiente (
+    id_evento INT NOT NULL REFERENCES pato.evento(id_evento),
+    id_ambiente INT NOT NULL REFERENCES pato.ambiente(id_ambiente),
+    PRIMARY KEY (id_evento, id_ambiente)
+);
+
+CREATE TABLE pato.lote_ingresso_ambiente (
+    id_lote_ingresso INT NOT NULL REFERENCES pato.lote_ingresso(id_lote_ingresso),
+    id_ambiente INT NOT NULL REFERENCES pato.ambiente(id_ambiente),
+    PRIMARY KEY (id_lote_ingresso, id_ambiente)
+);
+
+
+
+

@@ -1,0 +1,59 @@
+-- 1. Excluir Nota Fiscal
+DELETE FROM pato.nota_fiscal
+WHERE id_nota_fiscal = 501
+RETURNING *;
+
+-- 2. Excluir Ingresso
+DELETE FROM pato.ingresso
+WHERE id_ingresso = 501
+RETURNING *;
+
+-- 3. Excluir Compra
+DELETE FROM pato.compra
+WHERE id_compra = 501
+RETURNING *;
+
+-- 4. Excluir Cliente
+DELETE FROM pato.cliente
+WHERE id_cliente = 501
+RETURNING *;
+
+-- 5. Excluir vínculo Lote e Ambiente (N:N)
+DELETE FROM pato.lote_ingresso_ambiente
+WHERE id_lote_ingresso = 501 AND id_ambiente = 501
+RETURNING *;
+
+-- 6. Excluir Lote de Ingresso
+DELETE FROM pato.lote_ingresso
+WHERE id_lote_ingresso = 501
+RETURNING *;
+
+-- 7. Excluir Sessão
+DELETE FROM pato.sessao
+WHERE id_sessao = 501
+RETURNING *;
+
+-- 8. Excluir vínculo Evento e Ambiente (N:N)
+DELETE FROM pato.evento_ambiente
+WHERE id_evento = 501 AND id_ambiente = 501
+RETURNING *;
+
+-- 9. Excluir Ambiente
+DELETE FROM pato.ambiente
+WHERE id_ambiente = 501
+RETURNING *;
+
+-- 10. Excluir vínculo Evento e Organizador (N:N)
+DELETE FROM pato.evento_organizador
+WHERE id_evento = 501 AND id_organizador = 501
+RETURNING *;
+
+-- 11. Excluir Evento
+DELETE FROM pato.evento
+WHERE id_evento = 501
+RETURNING *;
+
+-- 12. Excluir Organizador
+DELETE FROM pato.organizador
+WHERE id_organizador = 501
+RETURNING *;

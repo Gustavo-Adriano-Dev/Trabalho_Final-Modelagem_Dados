@@ -1,0 +1,16 @@
+SELECT 'cliente' AS tabela, COUNT(*) AS total FROM pato.cliente
+UNION ALL SELECT 'telefone_cliente', COUNT(*) FROM pato.telefone_cliente
+UNION ALL SELECT 'email_cliente', COUNT(*) FROM pato.email_cliente
+UNION ALL SELECT 'organizador', COUNT(*) FROM pato.organizador
+UNION ALL SELECT 'telefone_organizador', COUNT(*) FROM pato.telefone_organizador
+UNION ALL SELECT 'email_organizador', COUNT(*) FROM pato.email_organizador
+UNION ALL SELECT 'evento', COUNT(*) FROM pato.evento
+UNION ALL SELECT 'evento_organizador', COUNT(*) FROM pato.evento_organizador
+UNION ALL SELECT 'ambiente', COUNT(*) FROM pato.ambiente
+UNION ALL SELECT 'evento_ambiente', COUNT(*) FROM pato.evento_ambiente
+UNION ALL SELECT 'sessao', COUNT(*) FROM pato.sessao
+UNION ALL SELECT 'lote_ingresso', COUNT(*) FROM pato.lote_ingresso
+UNION ALL SELECT 'lote_ingresso_ambiente', COUNT(*) FROM pato.lote_ingresso_ambiente
+UNION ALL SELECT 'compra', COUNT(*) FROM pato.compra
+UNION ALL SELECT 'ingresso', COUNT(*) FROM pato.ingresso
+UNION ALL SELECT 'nota_fiscal', COUNT(*) FROM pato.nota_fiscal;

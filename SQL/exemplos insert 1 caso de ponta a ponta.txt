@@ -1,0 +1,77 @@
+-- 1. Cadastrar Organizador (gera id_organizador = 501)
+INSERT INTO pato.organizador (
+    nome, cnpj, rua_endereco, bairro_endereco,
+    numero_endereco, cidade_endereco, uf_endereco, cep_endereco
+)
+VALUES (
+    'Cleberson Producoes Culturais', '12345678000199', 'Avenida Paulista', 'Bela Vista',
+    '1578', 'Sao Paulo', 'SP', '01310200'
+)
+RETURNING *;
+
+-- 2. Cadastrar Evento (gera id_evento = 501)
+INSERT INTO pato.evento (
+    nome_evento, rua_endereco, bairro_endereco,
+    numero_endereco, cidade_endereco, uf_endereco, cep_endereco
+)
+VALUES (
+    'Summit de Engenharia de Dados 2026', 'Avenida Olavo Fontoura', 'Santana',
+    '1209', 'Sao Paulo', 'SP', '02012021'
+)
+RETURNING *;
+
+-- 3. Vincular Evento e Organizador (N:N)
+INSERT INTO pato.evento_organizador (id_evento, id_organizador)
+VALUES (501, 501)
+RETURNING *;
+
+-- 4. Cadastrar Ambiente (gera id_ambiente = 501)
+INSERT INTO pato.ambiente (nome, capacidade)
+VALUES ('Auditorio Principal - Bloco A', 1200)
+RETURNING *;
+
+-- 5. Vincular Evento e Ambiente (N:N)
+INSERT INTO pato.evento_ambiente (id_evento, id_ambiente)
+VALUES (501, 501)
+RETURNING *;
+
+-- 6. Cadastrar Sessao (gera id_sessao = 501)
+INSERT INTO pato.sessao (data_hora_inicio, data_hora_fim, id_evento)
+VALUES ('2026-12-15 19:00:00', '2026-12-15 23:00:00', 501)
+RETURNING *;
+
+-- 7. Cadastrar Lote de Ingresso (gera id_lote_ingresso = 501)
+INSERT INTO pato.lote_ingresso (nome, valor, id_sessao)
+VALUES ('1o Lote - Passaporte VIP', 250.00, 501)
+RETURNING *;
+
+-- 8. Vincular Lote e Ambiente (N:N)
+INSERT INTO pato.lote_ingresso_ambiente (id_lote_ingresso, id_ambiente)
+VALUES (501, 501)
+RETURNING *;
+
+-- 9. Cadastrar Cliente (gera id_cliente = 501)
+INSERT INTO pato.cliente (
+    nome_completo, cpf, data_nascimento, rua_endereco, bairro_endereco,
+    numero_endereco, cidade_endereco, uf_endereco, cep_endereco
+)
+VALUES (
+    'Lucas Andrade Pereira', '12345678901', '1996-04-12', 'Rua Voluntarios da Franca', 'Centro',
+    '1420', 'Franca', 'SP', '14400490'
+)
+RETURNING *;
+
+-- 10. Registrar Compra (gera id_compra = 501)
+INSERT INTO pato.compra (data_compra, status, id_cliente)
+VALUES ('2026-11-29 11:00:00', 'Aprovada', 501)
+RETURNING *;
+
+-- 11. Emitir Ingresso (gera id_ingresso = 501)
+INSERT INTO pato.ingresso (status, id_cliente, id_compra, id_lote_ingresso)
+VALUES ('Emitido', 501, 501, 501)
+RETURNING *;
+
+-- 12. Emitir Nota Fiscal (1:1 com Compra, gera id_nota_fiscal = 501)
+INSERT INTO pato.nota_fiscal (numero_nf, data_emissao, chave_acesso, id_compra)
+VALUES ('NF-9999001', '2026-11-29 11:02:00', '35261112345678000199550010000005011000000501', 501)
+RETURNING *;

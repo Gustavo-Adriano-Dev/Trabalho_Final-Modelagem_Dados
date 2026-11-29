@@ -1,0 +1,35 @@
+SELECT * FROM pato.organizador WHERE id_organizador = 501;
+
+SELECT * FROM pato.evento WHERE id_evento = 501;
+
+SELECT * FROM pato.ambiente WHERE id_ambiente = 501;
+
+SELECT * FROM pato.cliente WHERE id_cliente = 501;
+
+SELECT * FROM pato.compra WHERE id_compra = 501;
+
+SELECT * FROM pato.nota_fiscal WHERE id_nota_fiscal = 501;
+
+SELECT
+    o.nome AS organizador,
+    e.nome_evento,
+    a.nome AS ambiente,
+    s.data_hora_inicio,
+    l.nome AS lote,
+    l.valor,
+    c.nome_completo AS cliente,
+    co.status AS status_compra,
+    i.status AS status_ingresso,
+    nf.numero_nf
+FROM pato.nota_fiscal nf
+JOIN pato.compra co ON co.id_compra = nf.id_compra
+JOIN pato.cliente c ON c.id_cliente = co.id_cliente
+JOIN pato.ingresso i ON i.id_compra = co.id_compra
+JOIN pato.lote_ingresso l ON l.id_lote_ingresso = i.id_lote_ingresso
+JOIN pato.lote_ingresso_ambiente la ON la.id_lote_ingresso = l.id_lote_ingresso
+JOIN pato.ambiente a ON a.id_ambiente = la.id_ambiente
+JOIN pato.sessao s ON s.id_sessao = l.id_sessao
+JOIN pato.evento e ON e.id_evento = s.id_evento
+JOIN pato.evento_organizador eo ON eo.id_evento = e.id_evento
+JOIN pato.organizador o ON o.id_organizador = eo.id_organizador
+WHERE nf.numero_nf = 'NF-9999001';

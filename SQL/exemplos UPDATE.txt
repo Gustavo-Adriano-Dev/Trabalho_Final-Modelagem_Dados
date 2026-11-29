@@ -1,0 +1,23 @@
+-- 1. Atualizar endereço do Cliente
+UPDATE pato.cliente
+SET numero_endereco = '1450', bairro_endereco = 'Estacao'
+WHERE id_cliente = 501
+RETURNING *;
+
+-- 2. Atualizar capacidade do Ambiente
+UPDATE pato.ambiente
+SET capacidade = 1500
+WHERE id_ambiente = 501
+RETURNING *;
+
+-- 3. Atualizar valor do Lote de Ingresso
+UPDATE pato.lote_ingresso
+SET valor = 280.00
+WHERE id_lote_ingresso = 501
+RETURNING *;
+
+-- 4. Atualizar status do Ingresso (de Emitido para Utilizado)
+UPDATE pato.ingresso
+SET status = 'Utilizado'
+WHERE id_ingresso = 501
+RETURNING *;
